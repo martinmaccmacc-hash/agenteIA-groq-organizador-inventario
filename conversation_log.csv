@@ -1,0 +1,23 @@
+actor,message,tool_call,timestamp
+user,que productos tenemos?,,2026-08-24T20:55:07-03:00
+agent,{},list_inventory,2026-08-24T20:55:09-03:00
+tool,"[{""id"": 1, ""name"": ""Leche de avena"", ""quantity"": 18.0, ""unit"": ""unidades""}, {""id"": 2, ""name"": ""Café arábica"", ""quantity"": 40.0, ""unit"": ""bolsas""}, {""id"": 3, ""name"": ""Vasos térmicos"", ""quantity"": 7.0, ""unit"": ""paquetes""}, {""id"": 4, ""name"": ""Filtros de café"", ""quantity"": 25.0, ""unit"": ""cajas""}]",list_inventory,2026-08-24T20:55:09-03:00
+agent,"Tenemos estos productos en el inventario:
+
+| ID | Producto           | Cantidad | Unidad   |
+|----|--------------------|----------|----------|
+| 1  | Leche de avena     | 18       | unidades |
+| 2  | Café arábica       | 40       | bolsas   |
+| 3  | Vasos térmicos     | 7        | paquetes |
+| 4  | Filtros de café    | 25       | cajas    |
+
+¿Te gustaría ver los productos con bajo stock o hacer algún cambio?",,2026-08-24T20:55:10-03:00
+user,vendimos 10 bolsas de café arábica,,2026-08-24T20:55:50-03:00
+agent,"{""delta"": -10, ""product_id"": 2}",update_stock,2026-08-24T20:55:51-03:00
+tool,"{""id"": 2, ""name"": ""Café arábica"", ""quantity"": 30.0, ""unit"": ""bolsas""}",update_stock,2026-08-24T20:55:51-03:00
+agent,"Se han registrado las 10 bolsas de café arábica.  
+Nuevo inventario del producto:
+
+- **Café arábica** – 30 bolsas
+
+¿Algo más que necesites?",,2026-08-24T20:55:51-03:00
